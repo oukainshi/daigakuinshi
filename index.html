@@ -510,6 +510,18 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 .art-ch > .inorg-q + p{margin-top:6px}
 .inorg-src{font-size:15px;color:var(--muted)}
 .inorg-src strong{color:var(--fg)}
+/* ---------- その他情報：Q&A ---------- */
+.voices-lead{max-width:40em}
+.voices-intro{padding:12px 16px;border-radius:6px;background:var(--surface-2);border-left:4px solid var(--accent);font-size:16px;line-height:1.8}
+.voices-qlist{margin:0;padding-left:1.4em;font-size:16px;display:grid;gap:6px}
+.voices-qlist a{font-weight:700;color:var(--accent-strong)}
+.voices-item{margin-top:44px;padding-top:4px}
+.voices-item > * + *{margin-top:14px}
+.voices-q{font-size:19px;font-weight:700;line-height:1.6;padding-bottom:8px;border-bottom:2px solid var(--line);background:linear-gradient(var(--accent),var(--accent)) left bottom/5em 2px no-repeat}
+.voices-q-mark,.voices-a-mark{font-weight:700;color:var(--accent-strong);margin-right:.35em}
+.voices-basis{display:inline-block;font-size:14px;font-weight:700;color:var(--accent-strong);border:1px solid var(--line);background:var(--surface-2);border-radius:4px;padding:2px 10px;line-height:1.6}
+.voices-caveat{font-size:15px;color:var(--muted);line-height:1.75}
+@media (max-width:640px){.voices-q{font-size:17px}.voices-item{margin-top:36px}}
 @media (min-width:721px){.inorg-hint{display:none}}
 
 /* ---------- 選択科目：化学工学の記事（無機化学と同じ見た目。専用クラス） ---------- */
@@ -655,7 +667,7 @@ window.SITE_CONTENT = {
     entries: [
       { route: "basic", num: "①", icon: "calendar", title: "基本情報", desc: "日程・試験形式・英語など、院試の全体像を知る", button: "基本情報を見る" },
       { route: "subjects", num: "②", icon: "files", title: "選択科目", desc: "科目ごとの基本情報・過去問・対策法を調べる", button: "科目を選ぶ" },
-      { route: "voices", num: "③", icon: "people", title: "その他情報", status: "準備中", desc: "内容は現在準備中です。今後、情報を追加予定です。", button: "その他情報を見る" }
+      { route: "voices", num: "③", icon: "people", title: "その他情報", desc: "寄せられた質問への回答など、院試に関する補足情報をまとめています。", button: "その他情報を見る" }
     ],
     startHint: "初めての方は、①基本情報から",
   },
@@ -1044,7 +1056,10 @@ const SEARCH_INDEX = [].concat(
       .concat(p.sections.map(s => ({ title: s.heading, cat: '基本情報 › ' + p.title, route: 'basic', anchor: p.id + '-' + s.id, kw: p.keywords })))),
   [{title:'選択科目の一覧',cat:'第2部 選択科目',route:'subjects',kw:'無機 有機 物理化学 化学工学 生物'}],
   ...SUBJECTS.map(p => [{title:p.name,cat:'第2部 選択科目'+(p.upcoming?'（今後追加予定）':''),route:'subject-'+p.id,kw:p.short+' '+p.desc+(p.upcoming?' 今後追加予定':'')}].concat(p.id === 'inorganic' ? INORG_SEARCH : p.id === 'engineering' ? CHENG_SEARCH : p.id === 'physical' ? PHYS_SEARCH : [])),
-  [{ title: 'その他情報', cat: '第3部 その他情報（準備中）', route: 'voices', kw: 'その他 補足 準備中' }]
+  [{ title: 'その他情報', cat: '第3部 その他情報', route: 'voices', kw: 'その他 補足 Q&A 質問 いただいた質問' },
+   { title: 'Q&A（いただいた質問）', cat: '第3部 その他情報', route: 'voices', anchor: 'voices-qa', kw: 'Q&A 質問 回答 いただいた質問 後輩' },
+   { title: '東大生と外部生で倍率が異なる理由と、合格基準について', cat: 'その他情報 › Q&A', route: 'voices', anchor: 'voices-q1', kw: 'Q&A 質問 東大 内部生 外部生 倍率 合格基準 合格最低点 素点 首席' },
+   { title: '点数と希望順位による研究室配属について', cat: 'その他情報 › Q&A', route: 'voices', anchor: 'voices-q2', kw: 'Q&A 質問 研究室 配属 希望順位 点数 合格点 辞退 化学システム工学科' }]
 );
 const norm = s => (s || '').toLowerCase().normalize('NFKC');
 function runSearch(q){
@@ -1229,7 +1244,7 @@ function Footer(){
   const cols = [
     { id: 'f-basic', title: '基本情報', icon: 'calendar', links: MAIN_PAGES.map(p => ({ route: 'basic', anchor: p.id, label: p.title })) },
     {id:'f-subjects',title:'選択科目',icon:'files',links:SUBJECTS.map(p=>({route:'subject-'+p.id,label:p.name}))},
-    { id: 'f-voices', title: 'その他情報', icon: 'people', links: [{ route: 'voices', label: 'その他情報（準備中）' }] }
+    { id: 'f-voices', title: 'その他情報', icon: 'people', links: [{ route: 'voices', label: 'その他情報' }, { route: 'voices', anchor: 'voices-q1', label: 'Q&A：倍率と合格基準' }, { route: 'voices', anchor: 'voices-q2', label: 'Q&A：研究室配属' }] }
   ];
   const list = links => html`<ul className="flinks">${links.map((l, i) => html`<li key=${i}><${NavLink} route=${l.route} anchor=${l.anchor} current=${!l.anchor && l.route === route}>${l.label}<//></li>`)}</ul>`;
   return html`<footer className="site-footer">
@@ -1711,16 +1726,59 @@ function BasicArticle(){
 }
 
 
-/* ---------- その他情報（準備中） ---------- */
+/* ---------- その他情報（Q&A：掲載元「いただいた質問.pdf」） ----------
+   質問・回答は掲載元PDFの文章どおり。資料にない内容は追加しない。 */
+const VOICES_QA = {
+  intro: '後輩からいただいた質問に、筆者の受験経験をもとに答えたものです。入試の仕組みは年度で変わる可能性があるので、最新の情報は志望先の募集要項で確認してください。',
+  scope: '以下には、東大・化学システム工学科に関する質問が含まれます。早稲田応化の入試制度を説明するものではありません。',
+  items: [
+    { id: 'voices-q1', short: '東大生と外部生で倍率が異なる理由と、合格基準について',
+      q: '東大生の倍率は約1倍、外部生は約3倍なのはなぜですか？ 内部生と外部生で合格基準が違うのでしょうか。',
+      a: [
+        '合格基準は内部生も外部生も同じです。評価は基本的に試験の素点で決まり、同じ合格最低点を超えれば合格です。',
+        '倍率に差が出るのは、内部生のほうが学力的に優位なためです。筆記試験は内部生が普段受けている授業の先生が作るので、外部生は情報の面でも不利になります。',
+        'ただし、基準そのものは同じなので、外部生が上位で合格することもあります。実際に、今年の首席合格者は外部生でした。'
+      ],
+      caveat: '※ 合格基準・倍率についての説明は、筆者の受験時点での理解・経験に基づくものです。「今年」がどの年度を指すかは掲載元に記載がなく、現在の年度とは限りません。' },
+    { id: 'voices-q2', short: '点数と希望順位による研究室配属について',
+      q: '研究室の配属は、希望順位を出して点数の高い人から決まる仕組みですか？',
+      a: [
+        'はい、その形です。ただし、合否は研究室ごとに決まるのではありません。まず、学科が設定した合格点を超えることが前提です。',
+        '合格した人の中で、点数の高い人から順に、希望順位の高い研究室に割り振られます。そのため、希望の研究室に入るためにも、合格点ぎりぎりではなく高い点を取ることが大切です。',
+        '希望の研究室に入れなかった場合に辞退することも、もちろん可能だと思います（筆者自身は辞退していません）。',
+        'ただ、これは個人的な意見ですが、化学システム工学科では1つの研究室が1学年に取る学生は3人程度です。辞退すると、その研究室は次年度のメンバーの3分の1を失うことになり、研究室に迷惑をかけてしまう可能性があります。',
+        '第一希望以外の研究室に配属される可能性も考えたうえで受験することをおすすめします。'
+      ],
+      caveat: '※ 配属方法の説明は、筆者の受験時点での理解・経験に基づくものです。「1学年3人程度」は筆者の受験時点での化学システム工学科についての記述で、現在の年度やすべての研究室に当てはまるとは限りません。辞退についての部分は筆者の個人的な見解を含みます。' }
+  ]
+};
 function Voices(){
-  return html`<div className="container page">
-    <${Breadcrumbs} items=${[{ label: 'ホーム', route: 'home' }, { label: 'その他情報' }]}/>
-    <header className="prep-head">
-      <h1 tabIndex="-1">その他情報</h1>
-      <span className="status-tag">準備中</span>
-    </header>
-    <p className="upcoming-box prep-box">内容は現在準備中です。今後、情報を追加予定です。</p>
-    <p className="page-end"><${BackLink} route="home" label="ホームへ戻る"/></p>
+  const D = VOICES_QA;
+  const jump = id => e => { e.preventDefault(); scrollToAnchor(id); };
+  return html`<div className="article-wrap">
+    <article className="article voices-article" aria-labelledby="art-title">
+      <${Breadcrumbs} items=${[{ label: 'ホーム', route: 'home' }, { label: 'その他情報' }]}/>
+      <header className="art-head">
+        <h1 id="art-title" tabIndex="-1">その他情報</h1>
+        <p className="voices-lead">寄せられた質問への回答など、院試に関する補足情報をまとめています。</p>
+      </header>
+
+      <section className="art-ch" aria-labelledby="voices-qa">
+        <h2 className="art-h2" id="voices-qa">Q&A（いただいた質問）</h2>
+        <p className="voices-intro">${D.intro}</p>
+        <p className="art-notice" role="note"><${Icon} name="info"/><span>${D.scope}</span></p>
+        <ol className="voices-qlist" aria-label="このページの質問">${D.items.map(x => html`<li key=${x.id}><a href=${'#' + x.id} onClick=${jump(x.id)}>${x.short}</a></li>`)}</ol>
+
+        ${D.items.map((x, k) => html`<div className="voices-item" key=${x.id}>
+          <h3 className="voices-q" id=${x.id}><span className="voices-q-mark">Q${k + 1}.</span>${x.q}</h3>
+          <p><span className="voices-basis">筆者の受験時点での理解・経験に基づく回答</span></p>
+          ${x.a.map((t, j) => html`<p key=${j}>${j === 0 ? html`<span className="voices-a-mark">A.</span>` : null}${t}</p>`)}
+          <p className="voices-caveat">${x.caveat}</p>
+        </div>`)}
+      </section>
+
+      <p className="art-end"><${BackLink} route="home" label="ホームへ戻る"/></p>
+    </article>
   </div>`;
 }
 
