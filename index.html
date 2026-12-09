@@ -522,6 +522,51 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 .voices-basis{display:inline-block;font-size:14px;font-weight:700;color:var(--accent-strong);border:1px solid var(--line);background:var(--surface-2);border-radius:4px;padding:2px 10px;line-height:1.6}
 .voices-caveat{font-size:15px;color:var(--muted);line-height:1.75}
 @media (max-width:640px){.voices-q{font-size:17px}.voices-item{margin-top:36px}}
+
+/* ---------- 更新情報（更新日・最近更新バッジ・更新のお知らせ通知） ---------- */
+.upd-badge{display:inline-flex;align-items:center;font-size:13px;font-weight:700;line-height:1.3;padding:3px 10px;border-radius:999px;background:var(--accent);color:var(--on-accent);white-space:nowrap}
+.entry .entry-upd{font-size:14px;color:var(--muted);line-height:1.5}
+.upd-meta{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);line-height:1.6}
+.upd-meta .icon{width:16px;height:16px}
+/* 通知：画面に重ねて表示（暗い背景なし。メニューの下、画像拡大の下に重なる） */
+.upd-notice{position:fixed;z-index:65;right:max(24px,env(safe-area-inset-right,0px));bottom:max(24px,env(safe-area-inset-bottom,0px));width:min(360px,calc(100vw - 32px));max-height:calc(100vh - var(--hh) - 40px);max-height:calc(100dvh - var(--hh) - 40px);overflow:auto;overscroll-behavior:contain;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:10px;box-shadow:0 10px 30px rgba(23,76,166,.18);padding:12px 16px 16px;display:grid;gap:6px;color:var(--fg)}
+.upd-notice-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.upd-notice-head h2{font-size:17px;font-weight:700;color:var(--accent-strong);padding-top:8px}
+.upd-notice-close{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0 -8px 0 0;border:0;border-radius:8px;background:transparent;color:var(--muted);cursor:pointer}
+.upd-notice-close:hover{background:var(--surface-2);color:var(--fg)}
+.upd-notice-close .icon{width:22px;height:22px}
+.upd-notice-date{font-size:14px;color:var(--muted)}
+.upd-notice-list{list-style:none;display:grid;gap:10px;margin-top:2px}
+.upd-notice-list li{display:grid;gap:2px;padding-top:10px;border-top:1px solid var(--line);min-width:0}
+.un-cat{font-weight:700;font-size:15px}
+.un-date{font-weight:400;font-size:13px;color:var(--muted);margin-left:4px}
+.un-text{font-size:15px;line-height:1.6;overflow-wrap:anywhere}
+.un-link{justify-self:start;display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:4px;padding:8px 14px;border-radius:8px;background:var(--accent-soft);color:var(--accent-strong);font-weight:700;font-size:15px;line-height:1.4;text-decoration:none}
+.un-link:hover{background:var(--accent);color:var(--on-accent)}
+.un-link .icon{width:18px;height:18px}
+.upd-notice-head h2:focus{outline:none}
+.upd-notice-empty{font-size:15px}
+.un-settings{margin:4px 0 0;padding:10px 0 0;border:0;border-top:1px solid var(--line);display:grid;gap:2px;min-width:0}
+.un-settings legend{padding:0;font-size:14px;font-weight:700;color:var(--fg)}
+.un-opt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 8px;align-items:start;padding:5px 6px;border-radius:6px;cursor:pointer;font-size:14px;line-height:1.5}
+.un-opt:hover{background:var(--surface-2)}
+.un-opt input{margin:3px 0 0;width:18px;height:18px;accent-color:var(--accent)}
+.un-opt-t{font-weight:700}
+.un-opt-d{grid-column:2;font-size:13px;color:var(--muted)}
+.un-scope{font-size:12px;color:var(--muted);margin-top:2px}
+.un-save{justify-self:stretch;min-height:44px;margin-top:6px;padding:8px 14px;border:1px solid var(--accent);border-radius:8px;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:15px;cursor:pointer}
+.un-save:hover{background:var(--accent-strong);border-color:var(--accent-strong)}
+.un-error{font-size:14px;font-weight:700;color:var(--danger);background:var(--danger-soft);border:1px solid var(--danger);border-radius:6px;padding:6px 10px}
+.notice-settings-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--accent-strong);font-size:14px;font-weight:700;cursor:pointer}
+.notice-settings-btn:hover{border-color:var(--accent)}
+.notice-settings-btn .icon{width:18px;height:18px}
+.fbottom .fnotice{margin-top:6px}
+@media (max-width:720px){
+  .upd-notice{left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));width:auto;max-height:calc(100vh - var(--hh) - 24px);max-height:calc(100dvh - var(--hh) - 24px);padding:8px 14px 12px;gap:4px}
+  .upd-notice-list{gap:8px}
+  .upd-notice-list li{padding-top:8px}
+  .un-link{min-height:40px;padding:6px 12px;margin-top:2px}
+}
 @media (min-width:721px){.inorg-hint{display:none}}
 
 /* ---------- 選択科目：化学工学の記事（無機化学と同じ見た目。専用クラス） ---------- */
@@ -680,10 +725,7 @@ window.SITE_CONTENT = {
   basicNotice: "日程・条件は年度によって変わります。受験する年度の公式募集要項を必ず確認してください。",
   basicMeta: { reflected: "2026年11月2日", officialChecked: "未記入（公式要項で確認後、運営者が記入）", officialUrl: null },
   basicSource: { file: "基本情報まとめ_完成版.pdf", note: "同資料は2027年4月入学の一般入試要項に基づくまとめです。本サイトは大学・学科の公式サイトではありません。" },
-  basicHistory: [
-    { date: "2026-11-02", text: "「基本情報まとめ_完成版.pdf」の内容を反映" },
-    { date: "2026-10-25", text: "レイアウト確認用の仮ページを作成" }
-  ],
+  /* 基本情報の「更新履歴」は、下の「更新情報（SITE_UPDATES）」にまとめました。 */
 
   basicPages: [
     {
@@ -891,6 +933,60 @@ window.SITE_CONTENT = {
 </script>
 
 <!-- =====================================================================
+  1-2) 更新情報（更新日と「更新のお知らせ」通知を、ここ一か所で管理）
+  ここを追加・変更するだけで、次の表示が自動で変わります。
+    ・サイトを開いたときの「更新のお知らせ」通知（notify: true の項目のうち新しい3件）
+    ・ホームの入口カード（基本情報／選択科目／その他情報）の更新日と「最近更新」バッジ（14日以内）
+    ・各記事ページのタイトル下の「最終更新」
+    ・基本情報の記事末尾の「更新履歴」
+  閲覧した日・アップロードした日・document.lastModified は使いません。書いた日付だけが表示されます。
+====================================================================== -->
+<script>
+/*
+  ■ 1件の書き方（各項目の意味）
+    id        : 他と重ならない名前（英数字とハイフン）。通知の「確認済み」はこの id で管理します
+                ※ 同じ日にもう一度更新したときも、新しい id にすれば閉じた人にも再び通知されます
+    date      : 実際に内容を更新した日（日本時間）を "YYYY-MM-DD" で。推測の日付は書かない
+                ※ 未来の日付は、その日になるまで表示されません
+    type      : "追加" / "更新" / "修正" のいずれか
+    category  : "basic"（基本情報） / "subjects"（選択科目） / "voices"（その他情報）
+                → 入口カードの更新日・バッジと、通知の見出しに使います
+    pages     : この更新で「最終更新」を変えるページ（省略すると route のページだけ）
+                "basic" / "subjects" / "subject-inorganic" / "subject-physical" /
+                "subject-engineering" / "subject-organic" / "subject-biology" / "voices"
+    route     : 通知のリンク先ページ（上の pages と同じ書き方）
+    anchor    : リンク先の見出しID（不要なら書かない）
+                例）その他情報のQ&A → "voices-qa"、Q1 → "voices-q1"
+                    無機化学の質問回答 → "inorg-qa"、基本情報の日程 → "flow"
+    text      : 更新内容の短い説明（通知と、基本情報の更新履歴に表示されます）
+    notify    : true にすると「更新のお知らせ」に表示（書かなければ通知しない）
+    linkLabel : 通知のボタンの文言。例 "Q&Aを見る"
+
+  ■ 入力例（コメントなので画面には出ません。日付と id は必ず実際のものに置き換える）
+    { id: "YYYY-MM-DD-voices-qa2", date: "YYYY-MM-DD", type: "追加", category: "voices",
+      route: "voices", anchor: "voices-qa", text: "Q&Aに質問を追加しました。",
+      notify: true, linkLabel: "Q&Aを見る" },
+
+  ■ 並び順は自動で新しい順になります。新しい項目は配列の先頭に書くと管理しやすいです。
+  ■ 通知に出るのは notify の項目のうち新しい3件までです。
+  ■ 「次の更新まで表示しない」を選んだ人には、ここに新しい id の notify 項目を足すと、また通知が出ます。
+     （同じ日付でも id が違えば新しい更新として扱います。既存の項目の id は変えないでください）
+  ■ 閲覧者ごとの表示設定は、ブラウザの localStorage のキー "oukainshi-update-notice" に保存されます。
+  ■ 古い更新を通知に出したくなくなったら、その項目の notify: true を消してください（更新日の表示は残ります）。
+*/
+window.SITE_UPDATES = [
+  { id: "2026-12-08-voices-qa", date: "2026-12-08", type: "追加", category: "voices",
+    route: "voices", anchor: "voices-qa", text: "Q&Aを追加しました。",
+    notify: true, linkLabel: "Q&Aを見る" },
+  /* ↓ 以前「基本情報」の更新履歴として掲載していた2件（通知はしない） */
+  { id: "2026-11-02-basic-pdf", date: "2026-11-02", type: "更新", category: "basic",
+    route: "basic", text: "「基本情報まとめ_完成版.pdf」の内容を反映" },
+  { id: "2026-10-25-basic-create", date: "2026-10-25", type: "追加", category: "basic",
+    route: "basic", text: "レイアウト確認用の仮ページを作成" }
+];
+</script>
+
+<!-- =====================================================================
   2) アプリ本体（共通部品・ページ）
 ====================================================================== -->
 <script>
@@ -967,6 +1063,126 @@ function readLocation(){
   } catch(e){ return ['home', null]; }
 }
 function readHash(){ return readLocation()[0]; }
+
+/* ---------- 更新情報（window.SITE_UPDATES から自動計算。日付はすべて日本時間で判定） ---------- */
+const RECENT_DAYS = 14;   /* 更新日から何日以内を「最近更新」とするか */
+const NOTICE_MAX = 3;     /* 通知に一度に出す件数 */
+/* 通知の表示設定を保存する localStorage のキー（通知専用。ほかのキーには触れない）。
+   旧形式の確認済みデータ（キー "oukainshi-seen-updates"）は読まないので、残っていても新しい通知は止まらない */
+const NOTICE_KEY = 'oukainshi-update-notice';
+const UPDATE_TYPES = ['追加', '更新', '修正'];
+const UPDATE_CATS = { basic: '基本情報', subjects: '選択科目', voices: 'その他情報' };
+const isYmd = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && (() => { const d = new Date(s + 'T00:00:00Z'); return !isNaN(d) && d.toISOString().slice(0, 10) === s; })();
+const todayJST = () => new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+const daysSince = (ymd, today) => Math.round((Date.parse(today + 'T00:00:00Z') - Date.parse(ymd + 'T00:00:00Z')) / 86400000);
+const fmtJa = ymd => { const [y, m, d] = ymd.split('-').map(Number); return y + '年' + m + '月' + d + '日'; };
+const UPD_TODAY = todayJST();
+/* 書式の誤り・未来の日付・存在しないページを除き、新しい順に並べる（同じ日付は配列の上にあるものが先） */
+const UPDATES = (function(){
+  const raw = Array.isArray(window.SITE_UPDATES) ? window.SITE_UPDATES : [];
+  const seen = new Set(), out = [];
+  raw.forEach((u, i) => {
+    const warn = msg => { try { console.warn('[SITE_UPDATES] ' + (u && u.id ? u.id : '#' + i) + '：' + msg); } catch(e){} };
+    if (!u || typeof u !== 'object') return;
+    if (!u.id || seen.has(u.id)) return warn('id がない、または重複しています');
+    if (!isYmd(u.date)) return warn('date は "YYYY-MM-DD" で書いてください（未設定のため表示しません）');
+    if (u.date > UPD_TODAY) return; /* 未来の日付は、その日になるまで表示しない */
+    if (!UPDATE_TYPES.includes(u.type)) return warn('type は 追加／更新／修正 のいずれかです');
+    if (!UPDATE_CATS[u.category]) return warn('category は basic／subjects／voices のいずれかです');
+    const [r, a] = resolveBasic(u.route, u.anchor || null);
+    if (!r || !isRoute(r)) return warn('route が見つかりません');
+    if (!u.text) return warn('text がありません');
+    const pages = (Array.isArray(u.pages) && u.pages.length ? u.pages : [u.route]).map(p => resolveBasic(p)[0]).filter(p => {
+      if (p && isRoute(p)) return true; warn('pages に見つからないページがあります：' + p); return false; });
+    seen.add(u.id);
+    out.push(Object.assign({}, u, { _route: r, _anchor: a || null, _pages: pages, _i: i }));
+  });
+  return out.sort((x, y) => x.date < y.date ? 1 : x.date > y.date ? -1 : x._i - y._i);
+})();
+const latestOf = pred => { const u = UPDATES.find(pred); return u ? u.date : null; }; /* UPDATES は新しい順 */
+const categoryUpdated = cat => latestOf(u => u.category === cat);   /* 選択科目は配下の科目を含めた最新 */
+const routeUpdated = route => latestOf(u => u._pages.includes(route)); /* 記事ページごとの最新 */
+const isRecentUpdate = ymd => !!ymd && daysSince(ymd, UPD_TODAY) <= RECENT_DAYS;
+/* ---------- 更新のお知らせ：表示設定（ブラウザごと） ---------- */
+const NOTICE_MODES = [
+  { id: 'every', label: 'サイトを開くたびに表示する（初期設定）', desc: '' },
+  { id: 'next', label: '次の更新まで表示しない', desc: '' },
+  { id: 'off', label: '今後すべての更新通知を表示しない', desc: '自動では表示しません。フッターの「更新通知・表示設定」からいつでも戻せます。' }
+];
+const NOTICE_ITEMS = UPDATES.filter(u => u.notify).slice(0, NOTICE_MAX); /* 最新の更新通知 */
+const NOTICE_IDS = NOTICE_ITEMS.map(u => u.id);
+const DEFAULT_PREF = { mode: 'every', ids: [] };
+/* 保存データがない・壊れている・localStorage が使えない場合は、初期設定として扱う */
+function readNoticePref(){
+  try {
+    const raw = window.localStorage.getItem(NOTICE_KEY);
+    if (!raw) return DEFAULT_PREF;
+    const v = JSON.parse(raw);
+    if (v && NOTICE_MODES.some(m => m.id === v.mode)) return { mode: v.mode, ids: Array.isArray(v.ids) ? v.ids.filter(x => typeof x === 'string') : [] };
+  } catch(e){}
+  return DEFAULT_PREF;
+}
+/* 保存できたら true。保存後に読み直して確かめる */
+function writeNoticePref(p){
+  try {
+    const str = JSON.stringify({ v: 1, mode: p.mode, ids: p.ids || [] });
+    window.localStorage.setItem(NOTICE_KEY, str);
+    return window.localStorage.getItem(NOTICE_KEY) === str;
+  } catch(e){ return false; }
+}
+/* サイトを開いた（再読み込みした）ときに1回だけ、自動表示するかを決める */
+const NOTICE_BOOT = (function(){
+  const p = readNoticePref();
+  if (p.mode === 'next' && NOTICE_IDS.some(id => !p.ids.includes(id))){
+    writeNoticePref(DEFAULT_PREF); /* 新しい更新が来たので、初期設定に戻す */
+    return true;
+  }
+  return p.mode === 'every' && NOTICE_IDS.length > 0;
+})();
+function UpdateNotice({ manual, onClose }){
+  /* 表示・開閉ではページビューを送らない。設定は「設定を保存して閉じる」を押したときだけ保存する */
+  const saved = useMemo(() => readNoticePref(), []);
+  const [choice, setChoice] = useState(saved.mode);
+  const [failed, setFailed] = useState(false);
+  const headRef = useRef(null);
+  useEffect(() => { if (manual && headRef.current) headRef.current.focus(); }, []); /* 自動表示ではフォーカスを動かさない */
+  const items = NOTICE_ITEMS;
+  const dates = Array.from(new Set(items.map(u => u.date)));
+  const save = () => {
+    const ok = writeNoticePref({ mode: choice, ids: choice === 'next' ? NOTICE_IDS : [] });
+    if (ok) onClose(true); else setFailed(true);
+  };
+  const savedLabel = (NOTICE_MODES.find(m => m.id === saved.mode) || NOTICE_MODES[0]).label.replace('（初期設定）', '');
+  return html`<section className="upd-notice" aria-labelledby="upd-notice-h">
+    <div className="upd-notice-head">
+      <h2 id="upd-notice-h" tabIndex="-1" ref=${headRef}>更新のお知らせ</h2>
+      <button type="button" className="upd-notice-close" aria-label="更新通知を閉じる" onClick=${() => onClose(true)}><${Icon} name="close"/></button>
+    </div>
+    ${items.length === 0 && html`<p className="upd-notice-empty">現在、更新のお知らせはありません。</p>`}
+    ${dates.length === 1 && html`<p className="upd-notice-date">更新日：<time dateTime=${dates[0]}>${fmtJa(dates[0])}</time></p>`}
+    ${items.length > 0 && html`<ul className="upd-notice-list">${items.map(u => html`<li key=${u.id}>
+      <p className="un-cat">${UPDATE_CATS[u.category]}${dates.length > 1 && html`<span className="un-date">更新日：<time dateTime=${u.date}>${fmtJa(u.date)}</time></span>`}</p>
+      <p className="un-text">${u.text}</p>
+      <${NavLink} route=${u._route} anchor=${u._anchor} className="un-link" onClick=${() => onClose(false)}>${u.linkLabel || '詳しく見る'}<${Icon} name="arrow"/><//>
+    </li>`)}</ul>`}
+    <fieldset className="un-settings">
+      <legend>通知の表示設定</legend>
+      ${NOTICE_MODES.map(m => html`<label key=${m.id} className="un-opt">
+        <input type="radio" name="upd-notice-mode" value=${m.id} checked=${choice === m.id} onChange=${() => { setChoice(m.id); setFailed(false); }}/>
+        <span className="un-opt-t">${m.label}</span>
+        ${m.desc && html`<span className="un-opt-d">${m.desc}</span>`}
+      </label>`)}
+      <p className="un-scope">保存中の設定：${savedLabel}</p>
+      ${failed && html`<p className="un-error" role="alert">設定を保存できませんでした。右上の×で通知を閉じることはできます。</p>`}
+      <button type="button" className="un-save" onClick=${save}>設定を保存して閉じる</button>
+    </fieldset>
+  </section>`;
+}
+function UpdatedMeta({ route }){
+  const d = routeUpdated(route);
+  if (!d) return null; /* 日付が未設定のページは何も表示しない */
+  return html`<p className="upd-meta"><${Icon} name="clock"/><span>最終更新：<time dateTime=${d}>${fmtJa(d)}</time></span></p>`;
+}
 
 const reduceMotion = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e){ return false; } };
 function scrollToAnchor(id){
@@ -1239,7 +1455,7 @@ function Drawer({ onClose }){
 }
 
 /* ---------- Footer (sitemap) ---------- */
-function Footer(){
+function Footer({ onOpenNotice }){
   const { route } = useNav();
   const cols = [
     { id: 'f-basic', title: '基本情報', icon: 'calendar', links: MAIN_PAGES.map(p => ({ route: 'basic', anchor: p.id, label: p.title })) },
@@ -1260,6 +1476,7 @@ function Footer(){
       <div className="fbottom">
         <p>${C.site.footerAbout}</p>
         <p>${C.site.footerNotice}</p>
+        <p className="fnotice"><button type="button" id="notice-settings-btn" className="notice-settings-btn" onClick=${onOpenNotice}><${Icon} name="info"/>更新通知・表示設定</button></p>
       </div>
     </div>
   </footer>`;
@@ -1277,13 +1494,14 @@ function Home(){
     </section>
     <nav className="home-entries" aria-labelledby="home-start">
       <p className="start-hint" id="home-start"><${Icon} name="info"/>${H.startHint}</p>
-      <ol className="entries">${H.entries.map((e, i) => html`<li key=${e.route}>
+      <ol className="entries">${H.entries.map((e, i) => { const upd = categoryUpdated(e.route), fresh = isRecentUpdate(upd); return html`<li key=${e.route}>
         <${NavLink} route=${e.route} className="entry">
           <span className="entry-top"><span className="entry-num" aria-hidden="true">${e.num}</span><span className="entry-ico"><${Icon} name=${e.icon}/></span></span>
-          ${e.status ? html`<span className="entry-title-row"><h2>${e.title}</h2><span className="status-tag">${e.status}</span></span>` : html`<h2>${e.title}</h2>`}
+          ${e.status || fresh ? html`<span className="entry-title-row"><h2>${e.title}</h2>${fresh && html`<span className="upd-badge">最近更新</span>`}${e.status && html`<span className="status-tag">${e.status}</span>`}</span>` : html`<h2>${e.title}</h2>`}
           <p>${e.desc}</p>
+          ${upd && html`<p className="entry-upd">更新日：<time dateTime=${upd}>${fmtJa(upd)}</time></p>`}
           <span className="entry-btn">${e.button}<${Icon} name="arrow"/></span>
-        <//></li>`)}</ol>
+        <//></li>`; })}</ol>
     </nav>
   </div>`;
 }
@@ -1348,6 +1566,7 @@ function InorganicArticle(){
       <${Breadcrumbs} items=${[{ label: 'ホーム', route: 'home' }, { label: '選択科目', route: 'subjects' }, { label: '無機化学' }]}/>
       <header className="art-head">
         <h1 id="art-title" tabIndex="-1">早稲田応化の院試：無機化学</h1>
+        <${UpdatedMeta} route="subject-inorganic"/>
         <p className="inorg-intro" role="note">${I.intro}</p>
       </header>
 
@@ -1448,6 +1667,7 @@ function ChemEngArticle(){
       <${Breadcrumbs} items=${[{ label: 'ホーム', route: 'home' }, { label: '選択科目', route: 'subjects' }, { label: '化学工学' }]}/>
       <header className="art-head">
         <h1 id="art-title" tabIndex="-1">早稲田応化の院試：化学工学</h1>
+        <${UpdatedMeta} route="subject-engineering"/>
         <p className="cheng-intro" role="note">${D.intro}</p>
       </header>
 
@@ -1533,6 +1753,7 @@ function PhysChemArticle(){
       <${Breadcrumbs} items=${[{ label: 'ホーム', route: 'home' }, { label: '選択科目', route: 'subjects' }, { label: '物理化学' }]}/>
       <header className="art-head">
         <h1 id="art-title" tabIndex="-1">早稲田応化の院試：物理化学</h1>
+        <${UpdatedMeta} route="subject-physical"/>
         <p className="phys-intro" role="note">${D.intro}</p>
       </header>
 
@@ -1569,6 +1790,7 @@ function SubjectDetail({subject:p}){
  const compact=useMedia('(max-width:1023px)');
  return html`<div className="container page"><${Breadcrumbs} items=${[{label:'ホーム',route:'home'},{label:'選択科目',route:'subjects'},{label:p.name}]}/><${BackLink} route="subjects" label="科目一覧に戻る"/>
  <div className="detail-grid"><article className="detail-main"><${PageHead} part=${html`<${SubjectPart}/>`} tags=${html`<span className="tag">今後追加予定</span>`} title=${p.name}/>
+ <${UpdatedMeta} route=${'subject-' + p.id}/>
  <p className="upcoming-box">内容は今後追加・更新予定です。</p>
  </article>${!compact && html`<aside className="detail-aside" aria-label="補助ナビゲーション"><div className="aside-sticky"><nav className="aside-block" aria-label="ほかの選択科目"><h2>選択科目</h2><ul className="side-list">${SUBJECTS.map(q=>html`<li key=${q.id}><${NavLink} route=${'subject-'+q.id} current=${q.id===p.id}><${Icon} name="files"/>${q.name}<//></li>`)}</ul></nav></div></aside>`}</div></div>`;
 }
@@ -1681,12 +1903,14 @@ function SectionBody({ s }){
 function BasicArticle(){
   const M = C.basicMeta, S = C.basicSource;
   const supplements = PAGES.filter(p => p.supplement);
+  const basicHistory = UPDATES.filter(u => u.category === 'basic');
   const jump = id => e => { e.preventDefault(); scrollToAnchor(id); };
   return html`<div className="article-wrap">
     <article className="article" aria-labelledby="art-title">
       <${Breadcrumbs} items=${[{ label: 'ホーム', route: 'home' }, { label: '基本情報' }]}/>
       <header className="art-head">
         <h1 id="art-title" tabIndex="-1">早稲田応化の院試 基本情報</h1>
+        <${UpdatedMeta} route="basic"/>
         <p className="art-target">${C.basicTarget}</p>
         <p className="art-lead">院試の日程・出願・試験など、受験する人全員が知っておきたい前提を、受験の流れの順にまとめます。掲載内容は「${S.file}」に基づいています。</p>
         <p className="art-notice" role="note"><${Icon} name="info"/>${C.basicNotice}</p>
@@ -1716,8 +1940,8 @@ function BasicArticle(){
         <p>${S.note}</p>
         <h3 className="art-h3">補足</h3>
         <ul className="bullets">${supplements.map(p => html`<li key=${p.id}>${p.title}：${p.intro}</li>`)}</ul>
-        <h3 className="art-h3" id="history">更新履歴</h3>
-        <ul className="history">${C.basicHistory.map((h, k) => html`<li key=${k}><time>${h.date}</time><span>${h.text}</span></li>`)}</ul>
+        ${basicHistory.length > 0 && html`<h3 className="art-h3" id="history">更新履歴</h3>
+        <ul className="history">${basicHistory.map(h => html`<li key=${h.id}><time dateTime=${h.date}>${h.date}</time><span>${h.text}</span></li>`)}</ul>`}
       </section>
 
       <p className="art-end"><${BackLink} route="home" label="ホームへ戻る"/></p>
@@ -1760,6 +1984,7 @@ function Voices(){
       <${Breadcrumbs} items=${[{ label: 'ホーム', route: 'home' }, { label: 'その他情報' }]}/>
       <header className="art-head">
         <h1 id="art-title" tabIndex="-1">その他情報</h1>
+        <${UpdatedMeta} route="voices"/>
         <p className="voices-lead">寄せられた質問への回答など、院試に関する補足情報をまとめています。</p>
       </header>
 
@@ -1840,6 +2065,17 @@ function App(){
     return () => { if (ro) ro.disconnect(); window.removeEventListener('resize', set); };
   }, []);
 
+  /* 更新のお知らせ：サイトを開いたときに1回だけ自動表示を判断。閉じた後はサイト内を移動しても出し直さない */
+  const [notice, setNotice] = useState(() => NOTICE_BOOT ? { manual: false, k: 0 } : null);
+  const openNotice = useCallback(() => setNotice({ manual: true, k: Date.now() }), []);
+  const noticeRef = useRef(notice); noticeRef.current = notice;
+  const closeNotice = useCallback(returnFocus => {
+    /* フッターから開いた場合は、閉じたあとフォーカスをフッターのボタンに戻す（リンクで移動したときは戻さない） */
+    const wasManual = !!(noticeRef.current && noticeRef.current.manual);
+    setNotice(null);
+    if (wasManual && returnFocus) setTimeout(() => { const b = document.getElementById('notice-settings-btn'); if (b) b.focus({ preventScroll: true }); }, 30);
+  }, []);
+
   const closeMenu = useCallback(() => { setMenuOpen(false); setTimeout(() => menuBtn.current && menuBtn.current.focus(), 0); }, []);
   const compact = useMedia('(max-width: 1023px)');
   useEffect(() => { if (!compact && menuOpen) setMenuOpen(false); }, [compact]);
@@ -1857,8 +2093,9 @@ function App(){
 
   return html`<${NavCtx.Provider} value=${{ route, navigate }}>
     <${Header} menuOpen=${menuOpen} onMenu=${() => setMenuOpen(true)} menuBtnRef=${menuBtn}/>
+    ${notice && html`<${UpdateNotice} key=${notice.k} manual=${notice.manual} onClose=${closeNotice}/>`}
     <main id="main">${page}</main>
-    <${Footer}/>
+    <${Footer} onOpenNotice=${openNotice}/>
     ${menuOpen && html`<${Drawer} onClose=${closeMenu}/>`}
   <//>`;
 }
