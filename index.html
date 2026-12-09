@@ -512,8 +512,22 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 .inorg-src strong{color:var(--fg)}
 /* ---------- その他情報：Q&A ---------- */
 .voices-lead{max-width:40em}
+.art-ch.voices-body{margin-top:28px}
+/* その他情報：項目一覧（項目ボックス。今後の項目も VOICES_TOPICS に足すだけで並ぶ） */
+.topic-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;list-style:none;margin:0;padding:0}
+.topic-card{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:16px;height:100%;padding:20px;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);text-decoration:none;color:var(--fg);transition:border-color .15s,box-shadow .15s}
+.topic-card .card-body{gap:6px}
+.topic-card .card-title{font-size:20px}
+.topic-card .card-desc{font-size:15px;color:var(--fg)}
+.topic-btn{justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;padding:8px 16px;border-radius:8px;background:var(--accent-soft);color:var(--accent-strong);font-weight:700;font-size:15px;transition:background-color .15s,color .15s}
+.topic-btn .icon{width:18px;height:18px;transition:transform .15s}
+@media (hover:hover){.topic-card:hover{border-color:var(--accent);box-shadow:0 6px 20px rgba(23,76,166,.10)}.topic-card:hover .topic-btn{background:var(--accent);color:var(--on-accent)}.topic-card:hover .topic-btn .icon{transform:translateX(3px)}}
+.topic-card:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-color:var(--accent)}
+.topic-card:focus-visible .topic-btn{background:var(--accent);color:var(--on-accent)}
+@media (prefers-reduced-motion:reduce){.topic-card,.topic-btn{transition:none}}
+@media (max-width:640px){.topic-cards{grid-template-columns:minmax(0,1fr)}.topic-card{padding:16px;gap:12px}.topic-card .card-ico{width:40px;height:40px}.topic-card .card-title{font-size:18px}}
 .voices-intro{padding:12px 16px;border-radius:6px;background:var(--surface-2);border-left:4px solid var(--accent);font-size:16px;line-height:1.8}
-.voices-qlist{margin:0;padding-left:1.4em;font-size:16px;display:grid;gap:6px}
+.voices-qlist{margin:18px 0 0;padding-left:1.4em;font-size:16px;display:grid;gap:6px}
 .voices-qlist a{font-weight:700;color:var(--accent-strong)}
 .voices-item{margin-top:44px;padding-top:4px}
 .voices-item > * + *{margin-top:14px}
@@ -953,10 +967,11 @@ window.SITE_CONTENT = {
                 → 入口カードの更新日・バッジと、通知の見出しに使います
     pages     : この更新で「最終更新」を変えるページ（省略すると route のページだけ）
                 "basic" / "subjects" / "subject-inorganic" / "subject-physical" /
-                "subject-engineering" / "subject-organic" / "subject-biology" / "voices"
+                "subject-engineering" / "subject-organic" / "subject-biology" /
+                "voices"（その他情報の項目一覧） / "voices-qa"（Q&Aの記事）
     route     : 通知のリンク先ページ（上の pages と同じ書き方）
     anchor    : リンク先の見出しID（不要なら書かない）
-                例）その他情報のQ&A → "voices-qa"、Q1 → "voices-q1"
+                例）Q&A記事のQ1 → route: "voices-qa", anchor: "voices-q1"
                     無機化学の質問回答 → "inorg-qa"、基本情報の日程 → "flow"
     text      : 更新内容の短い説明（通知と、基本情報の更新履歴に表示されます）
     notify    : true にすると「更新のお知らせ」に表示（書かなければ通知しない）
@@ -964,7 +979,7 @@ window.SITE_CONTENT = {
 
   ■ 入力例（コメントなので画面には出ません。日付と id は必ず実際のものに置き換える）
     { id: "YYYY-MM-DD-voices-qa2", date: "YYYY-MM-DD", type: "追加", category: "voices",
-      route: "voices", anchor: "voices-qa", text: "Q&Aに質問を追加しました。",
+      route: "voices-qa", text: "Q&Aに質問を追加しました。",
       notify: true, linkLabel: "Q&Aを見る" },
 
   ■ 並び順は自動で新しい順になります。新しい項目は配列の先頭に書くと管理しやすいです。
@@ -976,7 +991,7 @@ window.SITE_CONTENT = {
 */
 window.SITE_UPDATES = [
   { id: "2026-12-08-voices-qa", date: "2026-12-08", type: "追加", category: "voices",
-    route: "voices", anchor: "voices-qa", text: "Q&Aを追加しました。",
+    route: "voices-qa", text: "Q&Aを追加しました。",
     notify: true, linkLabel: "Q&Aを見る" },
   /* ↓ 以前「基本情報」の更新履歴として掲載していた2件（通知はしない） */
   { id: "2026-11-02-basic-pdf", date: "2026-11-02", type: "更新", category: "basic",
@@ -1037,10 +1052,15 @@ const SUBJECTS = [
 {id:'biology',name:'生物',short:'生物',code:'BIOLOGY',desc:'内容は今後追加・更新予定です。',upcoming:true}
 ];
 const SUBJECT_SECTIONS = [['overview','基本情報'],['past-exams','過去問・大問例'],['strategy','対策法'],['resources','参考資料']];
-const STATIC_ROUTES = ['home', 'basic', 'subjects', 'voices'];
+const STATIC_ROUTES = ['home', 'basic', 'subjects', 'voices', 'voices-qa'];
+/* 旧「その他情報」ページ内のQ&Aアンカー → Q&A記事（voices-qa）。記事先頭の旧見出し voices-qa は記事の先頭へ */
+const isQaAnchor = a => !!a && /^voices-q\d+$/.test(a);
 function isRoute(r){ return STATIC_ROUTES.includes(r) || SUBJECTS.some(p => 'subject-' + p.id === r) || (r.startsWith('basic-') && PAGES.some(p => 'basic-' + p.id === r)); }
 /* 旧URL・旧詳細ページ（basic-○○）→ 基本情報の記事内の章 */
 function resolveBasic(r, anchor){
+  if (r === 'voices' && (anchor === 'voices-qa' || isQaAnchor(anchor))) return ['voices-qa', isQaAnchor(anchor) ? anchor : null];
+  if (r === 'voices-qa' && anchor === 'voices-qa') return ['voices-qa', null];
+  if (isQaAnchor(r)) return ['voices-qa', r];
   if (!r || !r.startsWith('basic-')) return [r, anchor];
   const id = (ROUTE_ALIASES[r] || r).slice(6);
   const p = PAGES.find(x => x.id === id);
@@ -1055,6 +1075,11 @@ function readLocation(){
       const res = resolveBasic(h);
       try { history.replaceState(null, '', '#basic'); } catch(e){}
       return res;
+    }
+    /* 旧Q&Aの質問アンカー（#voices-q1 など）→ Q&A記事の該当の質問へ */
+    if (isQaAnchor(h)){
+      try { history.replaceState(null, '', '#voices-qa'); } catch(e){}
+      return ['voices-qa', h];
     }
     /* 削除済みページの旧URLや、存在しないURLはホームへ戻す */
     if (isRoute(h)) return [h, null];
@@ -1219,7 +1244,7 @@ const NAV = [
   { route: 'subjects', label: '選択科目', icon: 'files', children: [{route:'subjects',label:'選択科目の一覧'}].concat(SUBJECTS.map(p => ({route:'subject-'+p.id,label:p.name}))) },
   { route: 'voices', label: 'その他情報', icon: 'people' }
 ];
-const inSection = (route, top) => route === top || (top === 'basic' && route.startsWith('basic-')) || (top === 'subjects' && route.startsWith('subject-'));
+const inSection = (route, top) => route === top || (top === 'basic' && route.startsWith('basic-')) || (top === 'subjects' && route.startsWith('subject-')) || (top === 'voices' && route.startsWith('voices-'));
 
 /* 無機化学の記事見出し（検索用）。INORG 本体は後で定義されるため、見出しのみここに置く */
 const INORG_SEARCH = [
@@ -1272,10 +1297,10 @@ const SEARCH_INDEX = [].concat(
       .concat(p.sections.map(s => ({ title: s.heading, cat: '基本情報 › ' + p.title, route: 'basic', anchor: p.id + '-' + s.id, kw: p.keywords })))),
   [{title:'選択科目の一覧',cat:'第2部 選択科目',route:'subjects',kw:'無機 有機 物理化学 化学工学 生物'}],
   ...SUBJECTS.map(p => [{title:p.name,cat:'第2部 選択科目'+(p.upcoming?'（今後追加予定）':''),route:'subject-'+p.id,kw:p.short+' '+p.desc+(p.upcoming?' 今後追加予定':'')}].concat(p.id === 'inorganic' ? INORG_SEARCH : p.id === 'engineering' ? CHENG_SEARCH : p.id === 'physical' ? PHYS_SEARCH : [])),
-  [{ title: 'その他情報', cat: '第3部 その他情報', route: 'voices', kw: 'その他 補足 Q&A 質問 いただいた質問' },
-   { title: 'Q&A（いただいた質問）', cat: '第3部 その他情報', route: 'voices', anchor: 'voices-qa', kw: 'Q&A 質問 回答 いただいた質問 後輩' },
-   { title: '東大生と外部生で倍率が異なる理由と、合格基準について', cat: 'その他情報 › Q&A', route: 'voices', anchor: 'voices-q1', kw: 'Q&A 質問 東大 内部生 外部生 倍率 合格基準 合格最低点 素点 首席' },
-   { title: '点数と希望順位による研究室配属について', cat: 'その他情報 › Q&A', route: 'voices', anchor: 'voices-q2', kw: 'Q&A 質問 研究室 配属 希望順位 点数 合格点 辞退 化学システム工学科' }]
+  [{ title: 'その他情報', cat: '第3部 その他情報', route: 'voices', kw: 'その他 補足 項目 一覧' },
+   { title: 'Q&A', cat: '第3部 その他情報', route: 'voices-qa', kw: 'Q&A 質問 回答 いただいた質問 後輩' },
+   { title: '東大生と外部生で倍率が異なる理由と、合格基準について', cat: 'その他情報 › Q&A', route: 'voices-qa', anchor: 'voices-q1', kw: 'Q&A 質問 東大 内部生 外部生 倍率 合格基準 合格最低点 素点 首席' },
+   { title: '点数と希望順位による研究室配属について', cat: 'その他情報 › Q&A', route: 'voices-qa', anchor: 'voices-q2', kw: 'Q&A 質問 研究室 配属 希望順位 点数 合格点 辞退 化学システム工学科' }]
 );
 const norm = s => (s || '').toLowerCase().normalize('NFKC');
 function runSearch(q){
@@ -1438,7 +1463,7 @@ function Drawer({ onClose }){
       <nav className="drawer-body" aria-label="サイトメニュー">
         <ul className="dnav">${NAV.map(item => {
           if (!item.children){
-            return html`<li key=${item.route}><${NavLink} route=${item.route} className="dnav-link" current=${route === item.route}><${Icon} name=${item.icon}/>${item.label}<//></li>`;
+            return html`<li key=${item.route}><${NavLink} route=${item.route} className="dnav-link" current=${inSection(route, item.route)}><${Icon} name=${item.icon}/>${item.label}<//></li>`;
           }
           const cur = inSection(route, item.route);
           return html`<li key=${item.route}><${Accordion} id=${'dn-' + item.route} variant="nav" level=${3} extraClass=${cur ? 'is-current' : ''} showStateText=${false}
@@ -1460,7 +1485,7 @@ function Footer({ onOpenNotice }){
   const cols = [
     { id: 'f-basic', title: '基本情報', icon: 'calendar', links: MAIN_PAGES.map(p => ({ route: 'basic', anchor: p.id, label: p.title })) },
     {id:'f-subjects',title:'選択科目',icon:'files',links:SUBJECTS.map(p=>({route:'subject-'+p.id,label:p.name}))},
-    { id: 'f-voices', title: 'その他情報', icon: 'people', links: [{ route: 'voices', label: 'その他情報' }, { route: 'voices', anchor: 'voices-q1', label: 'Q&A：倍率と合格基準' }, { route: 'voices', anchor: 'voices-q2', label: 'Q&A：研究室配属' }] }
+    { id: 'f-voices', title: 'その他情報', icon: 'people', links: [{ route: 'voices', label: 'その他情報（項目一覧）' }, { route: 'voices-qa', label: 'Q&A' }, { route: 'voices-qa', anchor: 'voices-q1', label: 'Q&A：倍率と合格基準' }, { route: 'voices-qa', anchor: 'voices-q2', label: 'Q&A：研究室配属' }] }
   ];
   const list = links => html`<ul className="flinks">${links.map((l, i) => html`<li key=${i}><${NavLink} route=${l.route} anchor=${l.anchor} current=${!l.anchor && l.route === route}>${l.label}<//></li>`)}</ul>`;
   return html`<footer className="site-footer">
@@ -1976,40 +2001,56 @@ const VOICES_QA = {
       caveat: '※ 配属方法の説明は、筆者の受験時点での理解・経験に基づくものです。「1学年3人程度」は筆者の受験時点での化学システム工学科についての記述で、現在の年度やすべての研究室に当てはまるとは限りません。辞退についての部分は筆者の個人的な見解を含みます。' }
   ]
 };
-function Voices(){
+/* その他情報の項目一覧。項目を増やすときは、ここに1件足して、対応する記事ページ（route）を作る */
+const VOICES_TOPICS = [
+  { route: 'voices-qa', icon: 'question', title: 'Q&A', desc: '寄せられた質問と、その回答をまとめています。', button: 'Q&Aを見る' }
+];
+const VoicesPart = () => html`<span className="part-tag"><${Icon} name="people"/>第3部 その他情報</span>`;
+function VoicesList(){
+  return html`<div className="container page">
+    <${Breadcrumbs} items=${[{ label: 'ホーム', route: 'home' }, { label: 'その他情報' }]}/>
+    <${PageHead} part=${html`<${VoicesPart}/>`} title="その他情報" lead="読みたい項目を選んでください。"/>
+    <ul className="topic-cards" aria-label="その他情報の項目">${VOICES_TOPICS.map(t => html`<li key=${t.route}>
+      <${NavLink} route=${t.route} className="topic-card">
+        <span className="card-ico"><${Icon} name=${t.icon}/></span>
+        <span className="card-body"><span className="card-title">${t.title}</span><span className="card-desc">${t.desc}</span>
+          <span className="topic-btn">${t.button}<${Icon} name="arrow"/></span></span>
+      <//></li>`)}</ul>
+  </div>`;
+}
+function VoicesQA(){
   const D = VOICES_QA;
   const jump = id => e => { e.preventDefault(); scrollToAnchor(id); };
   return html`<div className="article-wrap">
     <article className="article voices-article" aria-labelledby="art-title">
-      <${Breadcrumbs} items=${[{ label: 'ホーム', route: 'home' }, { label: 'その他情報' }]}/>
+      <${Breadcrumbs} items=${[{ label: 'ホーム', route: 'home' }, { label: 'その他情報', route: 'voices' }, { label: 'Q&A' }]}/>
       <header className="art-head">
-        <h1 id="art-title" tabIndex="-1">その他情報</h1>
-        <${UpdatedMeta} route="voices"/>
-        <p className="voices-lead">寄せられた質問への回答など、院試に関する補足情報をまとめています。</p>
+        <h1 id="art-title" tabIndex="-1">Q&A</h1>
+        <${UpdatedMeta} route="voices-qa"/>
+        <p className="voices-lead">寄せられた質問と、その回答をまとめています。</p>
       </header>
 
-      <section className="art-ch" aria-labelledby="voices-qa">
-        <h2 className="art-h2" id="voices-qa">Q&A（いただいた質問）</h2>
+      <section className="art-ch voices-body" aria-label="質問と回答">
         <p className="voices-intro">${D.intro}</p>
         <p className="art-notice" role="note"><${Icon} name="info"/><span>${D.scope}</span></p>
         <ol className="voices-qlist" aria-label="このページの質問">${D.items.map(x => html`<li key=${x.id}><a href=${'#' + x.id} onClick=${jump(x.id)}>${x.short}</a></li>`)}</ol>
 
         ${D.items.map((x, k) => html`<div className="voices-item" key=${x.id}>
-          <h3 className="voices-q" id=${x.id}><span className="voices-q-mark">Q${k + 1}.</span>${x.q}</h3>
+          <h2 className="voices-q" id=${x.id}><span className="voices-q-mark">Q${k + 1}.</span>${x.q}</h2>
           <p><span className="voices-basis">筆者の受験時点での理解・経験に基づく回答</span></p>
           ${x.a.map((t, j) => html`<p key=${j}>${j === 0 ? html`<span className="voices-a-mark">A.</span>` : null}${t}</p>`)}
           <p className="voices-caveat">${x.caveat}</p>
         </div>`)}
       </section>
 
-      <p className="art-end"><${BackLink} route="home" label="ホームへ戻る"/></p>
+      <p className="art-end"><${BackLink} route="voices" label="その他情報へ戻る"/></p>
     </article>
   </div>`;
 }
 
 /* ---------- アクセス解析（GA4） ---------- */
 /* 画面（ルート）が変わったときだけページビューを送る。同じ記事内の目次・章へのスクロールは送らない */
-const GA_SCREEN_NAMES = { home: 'ホーム', basic: '基本情報', subjects: '選択科目', voices: 'その他情報' };
+const GA_SCREEN_NAMES = { home: 'ホーム', basic: '基本情報', subjects: '選択科目', voices: 'その他情報（項目一覧）', 'voices-qa': 'その他情報：Q&A' };
 function gaScreenName(r){
   if (GA_SCREEN_NAMES[r]) return GA_SCREEN_NAMES[r];
   const s = SUBJECTS.find(p => 'subject-' + p.id === r);
@@ -2088,7 +2129,8 @@ function App(){
   else if (route === 'subject-engineering') page = html`<${ChemEngArticle}/>`;
   else if (route === 'subject-physical') page = html`<${PhysChemArticle}/>`;
   else if (route.startsWith('subject-')) page = html`<${SubjectDetail} key=${route} subject=${SUBJECTS.find(p => 'subject-'+p.id === route)}/>`;
-  else if (route === 'voices') page = html`<${Voices}/>`;
+  else if (route === 'voices') page = html`<${VoicesList}/>`;
+  else if (route === 'voices-qa') page = html`<${VoicesQA}/>`;
   else page = html`<${Home}/>`;
 
   return html`<${NavCtx.Provider} value=${{ route, navigate }}>
