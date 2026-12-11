@@ -990,6 +990,10 @@ window.SITE_CONTENT = {
   ■ 古い更新を通知に出したくなくなったら、その項目の notify: true を消してください（更新日の表示は残ります）。
 */
 window.SITE_UPDATES = [
+  { id: "2026-12-11-voices-qa-q3", date: "2026-12-11", type: "追加", category: "voices",
+    pages: ["voices-qa", "voices"], route: "voices-qa", anchor: "voices-q3",
+    text: "Q&Aに、研究室配属における内部生の優先枠についての質問と回答を追加しました。",
+    notify: true, linkLabel: "Q&Aを見る" },
   { id: "2026-12-08-voices-qa", date: "2026-12-08", type: "追加", category: "voices",
     route: "voices-qa", text: "Q&Aを追加しました。",
     notify: true, linkLabel: "Q&Aを見る" },
@@ -1300,7 +1304,8 @@ const SEARCH_INDEX = [].concat(
   [{ title: 'その他情報', cat: '第3部 その他情報', route: 'voices', kw: 'その他 補足 項目 一覧' },
    { title: 'Q&A', cat: '第3部 その他情報', route: 'voices-qa', kw: 'Q&A 質問 回答 いただいた質問 後輩' },
    { title: '東大生と外部生で倍率が異なる理由と、合格基準について', cat: 'その他情報 › Q&A', route: 'voices-qa', anchor: 'voices-q1', kw: 'Q&A 質問 東大 内部生 外部生 倍率 合格基準 合格最低点 素点 首席' },
-   { title: '点数と希望順位による研究室配属について', cat: 'その他情報 › Q&A', route: 'voices-qa', anchor: 'voices-q2', kw: 'Q&A 質問 研究室 配属 希望順位 点数 合格点 辞退 化学システム工学科' }]
+   { title: '点数と希望順位による研究室配属について', cat: 'その他情報 › Q&A', route: 'voices-qa', anchor: 'voices-q2', kw: 'Q&A 質問 研究室 配属 希望順位 点数 合格点 辞退 化学システム工学科' },
+   { title: '研究室配属における内部生の優先枠について', cat: 'その他情報 › Q&A', route: 'voices-qa', anchor: 'voices-q3', kw: 'Q&A 質問 研究室 配属 内部生 外部生 優先枠 推薦 学部から続く研究室 大学院からの研究室 東大 化学システム工学科' }]
 );
 const norm = s => (s || '').toLowerCase().normalize('NFKC');
 function runSearch(q){
@@ -1485,7 +1490,7 @@ function Footer({ onOpenNotice }){
   const cols = [
     { id: 'f-basic', title: '基本情報', icon: 'calendar', links: MAIN_PAGES.map(p => ({ route: 'basic', anchor: p.id, label: p.title })) },
     {id:'f-subjects',title:'選択科目',icon:'files',links:SUBJECTS.map(p=>({route:'subject-'+p.id,label:p.name}))},
-    { id: 'f-voices', title: 'その他情報', icon: 'people', links: [{ route: 'voices', label: 'その他情報（項目一覧）' }, { route: 'voices-qa', label: 'Q&A' }, { route: 'voices-qa', anchor: 'voices-q1', label: 'Q&A：倍率と合格基準' }, { route: 'voices-qa', anchor: 'voices-q2', label: 'Q&A：研究室配属' }] }
+    { id: 'f-voices', title: 'その他情報', icon: 'people', links: [{ route: 'voices', label: 'その他情報（項目一覧）' }, { route: 'voices-qa', label: 'Q&A' }, { route: 'voices-qa', anchor: 'voices-q1', label: 'Q&A：倍率と合格基準' }, { route: 'voices-qa', anchor: 'voices-q2', label: 'Q&A：研究室配属' }, { route: 'voices-qa', anchor: 'voices-q3', label: 'Q&A：内部生の優先枠' }] }
   ];
   const list = links => html`<ul className="flinks">${links.map((l, i) => html`<li key=${i}><${NavLink} route=${l.route} anchor=${l.anchor} current=${!l.anchor && l.route === route}>${l.label}<//></li>`)}</ul>`;
   return html`<footer className="site-footer">
@@ -1998,7 +2003,17 @@ const VOICES_QA = {
         'ただ、これは個人的な意見ですが、化学システム工学科では1つの研究室が1学年に取る学生は3人程度です。辞退すると、その研究室は次年度のメンバーの3分の1を失うことになり、研究室に迷惑をかけてしまう可能性があります。',
         '第一希望以外の研究室に配属される可能性も考えたうえで受験することをおすすめします。'
       ],
-      caveat: '※ 配属方法の説明は、筆者の受験時点での理解・経験に基づくものです。「1学年3人程度」は筆者の受験時点での化学システム工学科についての記述で、現在の年度やすべての研究室に当てはまるとは限りません。辞退についての部分は筆者の個人的な見解を含みます。' }
+      caveat: '※ 配属方法の説明は、筆者の受験時点での理解・経験に基づくものです。「1学年3人程度」は筆者の受験時点での化学システム工学科についての記述で、現在の年度やすべての研究室に当てはまるとは限りません。辞退についての部分は筆者の個人的な見解を含みます。' },
+    { id: 'voices-q3', short: '研究室配属における内部生の優先枠について',
+      q: '外部生の合格者が少ないと、学部から続く研究室には入りにくく、大学院からの研究室に配属されることが多いのでしょうか。研究室の配属で、内部生に優先枠はありますか？',
+      basis: '筆者が内部生の友人から聞いた情報と筆者の見解を含む回答',
+      a: [
+        '内部の友人から聞いた話ですが、内部生に優先枠はありません。東大 化学システム工学科の院試は推薦での入学がなく、内部生も外部生も同じ土俵で、試験の点数だけで決まります。',
+        '実際に、内部生が外部生に枠を取られ、第一希望とは別の研究室に配属された例もあります。',
+        '外部生が大学院からの研究室に配属されやすいのは、内部生の学力が基本的に外部生を上回っていることのほかに、外部生自身が大学院からの研究室を選ぶ傾向があるためです。学部から続く研究室では、入る段階で内部生との間に研究室への理解度の差があり、コミュニティにもなじみにくいからです。',
+        '一方で、内部生にも、大学院から研究内容を変えたい人は普通にいます。学部から続く研究室だから外部生は入れない、ということはありません。'
+      ],
+      caveat: '※ この回答には、筆者が内部生の友人から聞いた情報と筆者の見解が含まれます。推薦入学・選考・研究室配属の制度は年度によって変わる可能性があるため、最新の募集要項や専攻の案内を確認してください。' }
   ]
 };
 /* その他情報の項目一覧。項目を増やすときは、ここに1件足して、対応する記事ページ（route）を作る */
@@ -2037,7 +2052,7 @@ function VoicesQA(){
 
         ${D.items.map((x, k) => html`<div className="voices-item" key=${x.id}>
           <h2 className="voices-q" id=${x.id}><span className="voices-q-mark">Q${k + 1}.</span>${x.q}</h2>
-          <p><span className="voices-basis">筆者の受験時点での理解・経験に基づく回答</span></p>
+          <p><span className="voices-basis">${x.basis || '筆者の受験時点での理解・経験に基づく回答'}</span></p>
           ${x.a.map((t, j) => html`<p key=${j}>${j === 0 ? html`<span className="voices-a-mark">A.</span>` : null}${t}</p>`)}
           <p className="voices-caveat">${x.caveat}</p>
         </div>`)}
